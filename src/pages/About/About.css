@@ -1,0 +1,17 @@
+.about-quote {
+  padding: 2.5rem;
+  margin: 1rem auto 2rem;
+  border-left: 2px solid var(--accent-cyan);
+  background: linear-gradient(90deg,rgba(0,229,255,.06),transparent);
+}
+.about-quote p {
+  font: 600 clamp(1.4rem,3vw,2.3rem) var(--font-display);
+  line-height: 1.5;
+  max-width: 800px;
+  color: var(--text-primary);
+}
+.quote-mark {
+  font: 600 11px var(--font-tech);
+  letter-spacing: .16em;
+  color: var(--accent-cyan);
+}
