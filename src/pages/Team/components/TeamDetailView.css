@@ -1,0 +1,125 @@
+.team-detail {
+  padding-block: clamp(2rem, 4vw, 3.5rem) clamp(3rem, 6vw, 5rem);
+}
+
+.team-detail__topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+}
+
+.team-detail__back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: rgba(10, 28, 48, 0.78);
+  color: var(--text-primary);
+  font: 400 13px var(--font-mono);
+  letter-spacing: 0.06em;
+  transition: border-color var(--transition-ui), box-shadow var(--transition-ui), color var(--transition-ui);
+}
+
+.team-detail__back-btn:hover {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.25);
+}
+
+.team-detail__back-btn:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 3px;
+}
+
+.team-detail__access-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  border-radius: 999px;
+  background: rgba(52, 211, 153, 0.1);
+  color: var(--color-success);
+  font: 700 11px var(--font-mono);
+  letter-spacing: 0.14em;
+  box-shadow: 0 0 18px rgba(52, 211, 153, 0.18);
+}
+
+.team-detail__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.team-detail__title {
+  margin: 0.65rem 0 0;
+  font: 700 clamp(1.85rem, 3.8vw, 3rem) / 1.15 var(--font-heading);
+  color: var(--text-primary);
+}
+
+.team-detail__lead-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+}
+
+.team-detail__operatives {
+  margin-top: clamp(3.5rem, 7vw, 5.5rem);
+}
+
+.team-detail__operatives-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.team-detail__kicker {
+  font: 700 11px var(--font-mono);
+  letter-spacing: 0.22em;
+  color: var(--accent-cyan);
+}
+
+.team-detail__operatives-title {
+  margin: 0.55rem 0 0;
+  font: 700 clamp(1.45rem, 3vw, 2.2rem) / 1.2 var(--font-heading);
+  color: var(--text-primary);
+}
+
+.team-detail__operatives-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 1024px) {
+  .team-detail__operatives-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .team-detail__lead-grid {
+    grid-template-columns: 1fr;
+  }
+  /* Stack scanning portrait above ability card on mobile */
+  .team-detail__portrait-col {
+    order: -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .team-detail__operatives-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,195 @@
+.operative-float {
+  animation: operative-float 5.6s ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+
+@keyframes operative-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.operative-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  --holo-opacity: 0;
+
+  position: relative;
+  border-radius: 16px;
+  padding: 2px;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 229, 255, 0.7),
+    rgba(37, 99, 235, 0.45) 50%,
+    rgba(168, 85, 247, 0.7)
+  );
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48), 0 0 22px rgba(0, 229, 255, 0.14);
+  transform: perspective(850px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 180ms ease-out, box-shadow 240ms ease;
+}
+
+.operative-card--purple {
+  background: linear-gradient(
+    135deg,
+    rgba(168, 85, 247, 0.72),
+    rgba(37, 99, 235, 0.45) 50%,
+    rgba(0, 229, 255, 0.68)
+  );
+}
+
+.operative-card:hover {
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.6),
+    0 0 30px var(--glow-cyan),
+    0 0 18px var(--glow-purple);
+}
+
+.operative-card__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-radius: 14px;
+  padding: 0.95rem;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(0, 229, 255, 0.09), transparent 48%),
+    linear-gradient(165deg, #0a1c30 0%, #040d1b 58%, #071526 100%);
+  overflow: hidden;
+}
+
+.operative-card__foil {
+  position: absolute;
+  inset: 2px;
+  z-index: 3;
+  border-radius: 14px;
+  pointer-events: none;
+  opacity: calc(0.18 + var(--holo-opacity) * 0.36);
+  background:
+    repeating-linear-gradient(
+      125deg,
+      rgba(0, 229, 255, 0.1) 0px,
+      rgba(168, 85, 247, 0.12) 10px,
+      transparent 28px
+    ),
+    conic-gradient(
+      from 120deg at var(--mx) var(--my),
+      rgba(0, 229, 255, 0.28),
+      rgba(168, 85, 247, 0.28),
+      rgba(0, 229, 255, 0.28)
+    );
+  mix-blend-mode: color-dodge;
+  transition: opacity 200ms ease;
+}
+
+.operative-card__glare {
+  position: absolute;
+  inset: 2px;
+  z-index: 4;
+  border-radius: 14px;
+  pointer-events: none;
+  opacity: var(--holo-opacity);
+  background: radial-gradient(
+    200px circle at var(--mx) var(--my),
+    rgba(234, 246, 255, 0.28),
+    rgba(0, 229, 255, 0.1) 42%,
+    transparent 74%
+  );
+  mix-blend-mode: screen;
+  transition: opacity 200ms ease;
+}
+
+.operative-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.operative-card__id {
+  font: 700 10px var(--font-mono);
+  letter-spacing: 0.14em;
+  color: var(--accent-cyan);
+}
+
+.operative-card__ability-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.16rem 0.5rem;
+  border: 1px solid var(--border-purple);
+  border-radius: 999px;
+  background: rgba(168, 85, 247, 0.12);
+  font: 700 9.5px var(--font-mono);
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+}
+
+.operative-card__portrait {
+  display: grid;
+  place-items: center;
+  height: 126px;
+  border: 1px solid rgba(0, 229, 255, 0.24);
+  border-radius: 10px;
+  background:
+    linear-gradient(rgba(0, 229, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.04) 1px, transparent 1px),
+    radial-gradient(circle at 50% 45%, rgba(0, 229, 255, 0.12), rgba(3, 9, 20, 0.92));
+  background-size: 16px 16px, 16px 16px, 100% 100%;
+}
+
+.operative-card__avatar {
+  width: 84px;
+  height: 84px;
+}
+
+.operative-card__name {
+  margin: 0;
+  font: 700 0.98rem/1.25 var(--font-heading);
+  color: var(--text-primary);
+}
+
+.operative-card__role {
+  margin: 0.22rem 0 0;
+  font: 400 0.85rem var(--font-body);
+  color: var(--text-secondary);
+}
+
+.operative-card__socials {
+  display: flex;
+  gap: 0.45rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(0, 229, 255, 0.15);
+}
+
+.operative-card__socials a {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  transition: color var(--transition-ui), border-color var(--transition-ui), box-shadow var(--transition-ui);
+}
+
+.operative-card__socials a:hover {
+  color: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .operative-float {
+    animation: none;
+  }
+  .operative-card {
+    transform: none;
+  }
+}

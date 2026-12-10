@@ -1,0 +1,169 @@
+.biometric-portrait {
+  position: relative;
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.biometric-portrait__ambient {
+  position: absolute;
+  inset: -12%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 30% 35%, rgba(0, 229, 255, 0.16), transparent 55%),
+    radial-gradient(circle at 75% 70%, rgba(168, 85, 247, 0.16), transparent 55%);
+  filter: blur(24px);
+}
+
+.biometric-portrait__frame {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 4 / 4.6;
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(0, 229, 255, 0.1), rgba(3, 9, 20, 0.94) 72%);
+  box-shadow:
+    0 24px 55px rgba(0, 0, 0, 0.55),
+    0 0 32px rgba(0, 229, 255, 0.14);
+  overflow: hidden;
+}
+
+.biometric-portrait__media {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 2.2rem 1.5rem 3rem;
+}
+
+.biometric-portrait__avatar {
+  width: min(74%, 250px);
+  height: auto;
+  filter: drop-shadow(0 0 22px rgba(0, 229, 255, 0.28));
+}
+
+.biometric-portrait__wireframe {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.88;
+  transition: opacity 600ms ease;
+}
+
+.biometric-portrait__grid {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.08) 1px, transparent 1px);
+  background-size: 26px 26px;
+  opacity: 0.65;
+  transition: opacity 600ms ease;
+}
+
+.biometric-portrait--verified .biometric-portrait__wireframe,
+.biometric-portrait--verified .biometric-portrait__grid {
+  opacity: 0.14;
+}
+
+.biometric-portrait__laser {
+  position: absolute;
+  right: 0;
+  left: 0;
+  z-index: 3;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent-cyan), #ffffff, var(--accent-cyan), transparent);
+  box-shadow:
+    0 0 16px var(--accent-cyan),
+    0 0 28px rgba(0, 229, 255, 0.65);
+  pointer-events: none;
+  animation: bio-laser-sweep 2s linear 1 forwards;
+}
+
+@keyframes bio-laser-sweep {
+  0% {
+    top: 4%;
+  }
+  100% {
+    top: 94%;
+  }
+}
+
+.bio-bracket {
+  position: absolute;
+  z-index: 4;
+  width: 22px;
+  height: 22px;
+  border-color: var(--accent-cyan);
+  border-style: solid;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px var(--accent-cyan));
+}
+
+.bio-bracket--tl { top: 14px; left: 14px; border-width: 2px 0 0 2px; }
+.bio-bracket--tr { top: 14px; right: 14px; border-width: 2px 2px 0 0; }
+.bio-bracket--bl { bottom: 14px; left: 14px; border-width: 0 0 2px 2px; }
+.bio-bracket--br { right: 14px; bottom: 14px; border-width: 0 2px 2px 0; }
+
+.biometric-portrait__hud-top {
+  position: absolute;
+  top: 18px;
+  right: 44px;
+  left: 44px;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  font: 400 10px var(--font-mono);
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.biometric-portrait__hud-bottom {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.bio-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+  font: 700 11px var(--font-mono);
+  letter-spacing: 0.12em;
+}
+
+.bio-status--scanning {
+  border: 1px solid rgba(0, 229, 255, 0.4);
+  background: rgba(3, 9, 20, 0.86);
+  color: var(--accent-cyan);
+}
+
+.bio-status--verified {
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  background: rgba(3, 9, 20, 0.88);
+  color: var(--color-success);
+  box-shadow: 0 0 16px rgba(52, 211, 153, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .biometric-portrait__laser {
+    display: none;
+  }
+}
