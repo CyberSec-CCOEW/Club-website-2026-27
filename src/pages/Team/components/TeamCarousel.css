@@ -1,0 +1,218 @@
+.team-carousel-section {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: calc(100vh - 75px);
+  min-height: calc(100svh - 75px);
+  margin-top: calc(-1 * (100vh - 75px));
+  margin-top: calc(-1 * (100svh - 75px));
+  padding-block: clamp(1.5rem, 3vw, 2.5rem);
+  overflow: hidden;
+}
+
+.team-carousel-section--standalone {
+  margin-top: 0;
+}
+
+.team-carousel__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.team-carousel__title {
+  margin: 0.6rem 0 0;
+  font: 700 clamp(1.5rem, 3vw, 2.35rem) / 1.2 var(--font-heading);
+  color: var(--text-primary);
+}
+
+.team-carousel__stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 1440px;
+  padding-inline: clamp(3.75rem, 7vw, 6.5rem);
+}
+
+.team-carousel__viewport {
+  --ring-radius: 500px;
+  --ring-angle: 0deg;
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 500px;
+  perspective: 1450px;
+  perspective-origin: 50% 46%;
+  outline: none;
+  touch-action: pan-y;
+}
+
+.team-carousel__viewport:focus-visible {
+  box-shadow: inset 0 0 0 1px rgba(0, 229, 255, 0.35);
+}
+
+.team-carousel__ring {
+  position: relative;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--ring-radius) * -0.58)) rotateY(var(--ring-angle));
+  transition: transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.carousel-slot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-style: preserve-3d;
+  transform:
+    translate(-50%, -50%)
+    rotateY(var(--slot-angle))
+    translateZ(var(--ring-radius))
+    rotateY(var(--counter-angle))
+    scale(var(--depth-scale, 1));
+  opacity: var(--depth-opacity, 1);
+  filter: brightness(var(--depth-brightness, 1));
+  transition:
+    transform 850ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 650ms ease,
+    filter 650ms ease;
+}
+
+.carousel-slot--back {
+  pointer-events: none;
+}
+
+.carousel-slot--front {
+  pointer-events: auto;
+}
+
+.carousel-slot--selecting {
+  transform:
+    translate(-50%, -50%)
+    rotateY(var(--slot-angle))
+    translateZ(calc(var(--ring-radius) + 70px))
+    rotateY(var(--counter-angle))
+    scale(1.1);
+  filter: brightness(1.22) drop-shadow(0 0 28px var(--glow-cyan));
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), filter 240ms ease;
+}
+
+.carousel-side-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  transform: translateY(-50%);
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  background: rgba(7, 21, 38, 0.72);
+  backdrop-filter: blur(8px);
+  color: var(--accent-cyan);
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.16);
+  transition:
+    transform var(--transition-ui),
+    box-shadow var(--transition-ui),
+    border-color var(--transition-ui),
+    background var(--transition-ui);
+}
+
+.carousel-side-arrow--prev {
+  left: clamp(0.75rem, 2.6vw, 2.5rem);
+}
+
+.carousel-side-arrow--next {
+  right: clamp(0.75rem, 2.6vw, 2.5rem);
+}
+
+.carousel-side-arrow svg {
+  filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.55));
+}
+
+.carousel-side-arrow:hover {
+  transform: translateY(-50%) scale(1.06);
+  border-color: var(--accent-cyan);
+  background: rgba(16, 42, 67, 0.9);
+  box-shadow: 0 0 26px var(--glow-cyan);
+}
+
+.carousel-side-arrow:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .team-carousel__viewport {
+    --ring-radius: 390px;
+    height: 450px;
+  }
+}
+
+@media (max-width: 600px) {
+  .team-carousel__stage {
+    padding-inline: 3.1rem;
+  }
+  .team-carousel__viewport {
+    --ring-radius: 300px;
+    height: 400px;
+    perspective: 1100px;
+  }
+  .carousel-side-arrow {
+    width: 44px;
+    height: 44px;
+  }
+  .carousel-side-arrow--prev {
+    left: 0.45rem;
+  }
+  .carousel-side-arrow--next {
+    right: 0.45rem;
+  }
+}
+
+/* Reduced-motion fallback: clean 2-card crossfade without 3D ring spin */
+@media (prefers-reduced-motion: reduce) {
+  .team-carousel-section {
+    margin-top: 0;
+  }
+}
+
+.team-carousel__viewport--reduced {
+  height: auto;
+  min-height: 450px;
+  perspective: none;
+  padding-block: 1rem;
+}
+
+.team-carousel__viewport--reduced .team-carousel__ring {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  width: 100%;
+  height: auto;
+  transform: none;
+  transition: none;
+}
+
+.team-carousel__viewport--reduced .carousel-slot {
+  position: relative;
+  transform: none;
+  transition: opacity 200ms ease;
+}
+
+.team-carousel__viewport--reduced .carousel-slot--back {
+  display: none;
+}

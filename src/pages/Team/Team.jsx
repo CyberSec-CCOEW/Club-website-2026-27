@@ -1,47 +1,74 @@
-import { Linkedin, Mail } from 'lucide-react';
-import PageScaffold from '../PageScaffold.jsx';
+import { useCallback, useLayoutEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import PageWrapper from '../../components/layout/PageWrapper.jsx';
+import LetterPortalHero from './components/LetterPortalHero.jsx';
+import TeamCarousel from './components/TeamCarousel.jsx';
+import TeamDetailView from './components/TeamDetailView.jsx';
 import './Team.css';
-const items = [{
-  icon: 'users',
-  title: 'Group title placeholder',
-  text: 'Add group details here.'
-}, {
-  icon: 'shield',
-  title: 'Group title placeholder',
-  text: 'Add group details here.'
-}, {
-  icon: 'terminal',
-  title: 'Group title placeholder',
-  text: 'Add group details here.'
-}, {
-  icon: 'cpu',
-  title: 'Group title placeholder',
-  text: 'Add group details here.'
-}];
-const sampleMembers = [{
-  initials: '--',
-  name: 'Name placeholder',
-  role: 'Role placeholder',
-  domain: 'Domain placeholder'
-}, {
-  initials: '--',
-  name: 'Name placeholder',
-  role: 'Role placeholder',
-  domain: 'Domain placeholder'
-}, {
-  initials: '--',
-  name: 'Name placeholder',
-  role: 'Role placeholder',
-  domain: 'Domain placeholder'
-}, {
-  initials: '--',
-  name: 'Name placeholder',
-  role: 'Role placeholder',
-  domain: 'Domain placeholder'
-}];
+
 export default function Team() {
-  return <PageScaffold className="team-page" eyebrow="TEAM / HERO" title={<>Page heading<br /><span className="gradient-text">placeholder.</span></>} description="Add a short introduction here." heroAction={{
-    to: '/contact',
-    label: 'Action placeholder'
-  }} sectionEyebrow="SECTION LABEL" sectionTitle="Section heading placeholder" sectionDescription="Add a short section introduction here." items={items}><section className="section container team-list"><div className="team-list__header"><span className="eyebrow">PROFILE PLACEHOLDERS</span><span className="team-sample-note">Add profile details here</span></div><div className="team-grid">{sampleMembers.map((member, index) => <article className="glass-card member-card" key={index}><div className="avatar-placeholder">{member.initials}</div><span className="eyebrow">{member.role}</span><h3>{member.name}</h3><p>{member.domain}</p><div className="team-social"><a href="#contact" aria-label="Email link placeholder"><Mail size={17} /></a><a href="#profile" aria-label="Profile link placeholder"><Linkedin size={17} /></a></div></article>)}</div></section></PageScaffold>;
+  // Explicit view states: 'landing' (hero + carousel) | 'carousel' (direct carousel) | 'detail'
+  const [viewState, setViewState] = useState('landing');
+  const [carouselStep, setCarouselStep] = useState(0);
+  const [selectedMember, setSelectedMember] = useState(null);
+
+  const handleSelectMember = useCallback((member) => {
+    setSelectedMember(member);
+    setViewState('detail');
+  }, []);
+
+  const handleBackToCarousel = useCallback(() => {
+    setSelectedMember(null);
+    setViewState('carousel');
+  }, []);
+
+  useLayoutEffect(() => {
+    if (viewState === 'detail' || viewState === 'carousel') {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  }, [viewState, selectedMember]);
+
+  return (
+    <PageWrapper className="team-page">
+      <AnimatePresence mode="wait">
+        {viewState === 'detail' && selectedMember ? (
+          <TeamDetailView
+            key={`detail-${selectedMember.id}`}
+            member={selectedMember}
+            onBack={handleBackToCarousel}
+          />
+        ) : viewState === 'carousel' ? (
+          <motion.div
+            key="team-carousel-direct"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+          >
+            <TeamCarousel
+              standalone
+              step={carouselStep}
+              onStepChange={setCarouselStep}
+              onSelectMember={handleSelectMember}
+            />
+          </motion.div>
+        ) : (
+          <motion.div
+            key="team-landing"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+          >
+            <LetterPortalHero />
+            <TeamCarousel
+              step={carouselStep}
+              onStepChange={setCarouselStep}
+              onSelectMember={handleSelectMember}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </PageWrapper>
+  );
 }
