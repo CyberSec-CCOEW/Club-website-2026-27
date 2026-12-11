@@ -6,5 +6,5 @@ import Learn from '../pages/Learn/Learn.jsx';
 import Contact from '../pages/Contact/Contact.jsx';
 import Team from '../pages/Team/Team.jsx';
 export default function AppRoutes() {
-  return <Routes><Route path="/" element={<Home />} /><Route path="/about" element={<About />} /><Route path="/events" element={<Events />} /><Route path="/learn" element={<Learn />} /><Route path="/contact" element={<Contact />} /><Route path="/team" element={<Team />} /><Route path="*" element={<Navigate to="/" replace />} /></Routes>;
+  return <Routes><Route path="/" element={<Home />} /><Route path="/about" element={<About />} /><Route path="/events" element={<Events />} /><Route path="/learn/*" element={<Learn />} /><Route path="/contact" element={<Contact />} /><Route path="/team" element={<Team />} /><Route path="*" element={<Navigate to="/" replace />} /></Routes>;
 }
