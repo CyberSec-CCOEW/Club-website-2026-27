@@ -1,0 +1,233 @@
+/* Cybersecurity cursor — targeting reticle + crosshair.
+   Loaded by the Events page only (see Events.jsx). */
+
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483000;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.cursor-reticle,
+.cursor-crosshair {
+  position: fixed;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ---------- Reticle: dashed scanner ring + corner brackets ---------- */
+.cursor-reticle {
+  z-index: 1;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  transition: opacity 0.25s ease, width 0.2s ease, height 0.2s ease;
+}
+
+.cursor-reticle__ring {
+  position: absolute;
+  inset: 0;
+  border: 1px dashed rgba(0, 229, 255, 0.5);
+  border-radius: 50%;
+  animation: cursor-scan-spin 7s linear infinite;
+  transition: border-color 0.2s ease, border-style 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cursor-reticle__bracket {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--accent-cyan);
+  opacity: 0.85;
+  transition: all 0.2s ease;
+}
+
+.cursor-reticle__bracket--tl {
+  top: -4px;
+  left: -4px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.cursor-reticle__bracket--tr {
+  top: -4px;
+  right: -4px;
+  border-left: 0;
+  border-bottom: 0;
+}
+
+.cursor-reticle__bracket--bl {
+  bottom: -4px;
+  left: -4px;
+  border-right: 0;
+  border-top: 0;
+}
+
+.cursor-reticle__bracket--br {
+  right: -4px;
+  bottom: -4px;
+  border-left: 0;
+  border-top: 0;
+}
+
+.cursor-reticle__label {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-top: 3px;
+  transform: translateX(-50%);
+  color: rgba(0, 229, 255, 0.72);
+  font: 700 7px var(--font-tech);
+  letter-spacing: 0.18em;
+  white-space: nowrap;
+  transition: color 0.2s ease, letter-spacing 0.2s ease;
+}
+
+/* ---------- Crosshair: four ticks around a glowing core ---------- */
+.cursor-crosshair {
+  z-index: 2;
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  transition: opacity 0.25s ease;
+}
+
+.cursor-crosshair__tick {
+  position: absolute;
+  border-radius: 1px;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 8px var(--accent-cyan);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.cursor-crosshair__tick--n,
+.cursor-crosshair__tick--s {
+  width: 1px;
+  height: 5px;
+  left: 50%;
+  margin-left: -0.5px;
+}
+
+.cursor-crosshair__tick--n {
+  top: 0;
+}
+
+.cursor-crosshair__tick--s {
+  bottom: 0;
+}
+
+.cursor-crosshair__tick--e,
+.cursor-crosshair__tick--w {
+  width: 5px;
+  height: 1px;
+  top: 50%;
+  margin-top: -0.5px;
+}
+
+.cursor-crosshair__tick--e {
+  right: 0;
+}
+
+.cursor-crosshair__tick--w {
+  left: 0;
+}
+
+.cursor-crosshair__core {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 12px var(--accent-cyan);
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+/* ---------- Lock-on (interactive targets) ---------- */
+.cursor-reticle--locked {
+  width: 42px;
+  height: 42px;
+}
+
+.cursor-reticle--locked .cursor-reticle__ring {
+  border-style: solid;
+  border-color: var(--accent-purple);
+  box-shadow: 0 0 20px var(--glow-purple), inset 0 0 16px rgba(168, 85, 247, 0.22);
+}
+
+.cursor-reticle--locked .cursor-reticle__bracket {
+  width: 9px;
+  height: 9px;
+  border-color: var(--accent-purple);
+  opacity: 1;
+}
+
+.cursor-reticle--locked .cursor-reticle__label {
+  color: var(--accent-purple);
+  letter-spacing: 0.24em;
+}
+
+.cursor-crosshair--locked .cursor-crosshair__core {
+  background: var(--accent-purple);
+  box-shadow: 0 0 14px var(--accent-purple);
+  transform: scale(1.4);
+}
+
+.cursor-crosshair--locked .cursor-crosshair__tick {
+  background: var(--accent-purple);
+  box-shadow: 0 0 10px var(--accent-purple);
+}
+
+.cursor-crosshair--locked .cursor-crosshair__tick--n {
+  transform: translateY(-3px);
+}
+
+.cursor-crosshair--locked .cursor-crosshair__tick--s {
+  transform: translateY(3px);
+}
+
+.cursor-crosshair--locked .cursor-crosshair__tick--e {
+  transform: translateX(3px);
+}
+
+.cursor-crosshair--locked .cursor-crosshair__tick--w {
+  transform: translateX(-3px);
+}
+
+/* ---------- Fire (mousedown) ---------- */
+.cursor-reticle--fire {
+  width: 23px;
+  height: 23px;
+}
+
+.cursor-reticle--fire .cursor-reticle__ring {
+  border-style: solid;
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 24px var(--glow-cyan);
+}
+
+@keyframes cursor-scan-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-cursor {
+    display: none;
+  }
+}
