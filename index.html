@@ -4,81 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#030914" />
-    <meta
-      name="description"
-      content="CCOEW Cybersecurity Club — learn, build, and defend."
-    />
-    <link rel="stylesheet" href="/src/components/common/WebsiteLoader.css" />
+    <meta name="description" content="CCOEW Cybersecurity Club — learn, build, and defend." />
     <title>CCOEW Cybersecurity Club</title>
   </head>
   <body>
-    <div id="csc-loader" class="csc-loader" role="status" aria-label="Loading CCOEW Cyber Security Club" aria-hidden="true">
-      <canvas class="csc-loader__matrix" aria-hidden="true"></canvas>
-      <div class="csc-loader__reveal">
-        <svg class="csc-loader__logo" viewBox="0 0 640 640" role="img" aria-labelledby="csc-logo-title csc-logo-description" xmlns="http://www.w3.org/2000/svg">
-          <title id="csc-logo-title">CCOEW Cyber Security Club emblem</title>
-          <desc id="csc-logo-description">A circular circuit board around a geometric cyan and blue S with a fingerprint in its centre.</desc>
-          <defs>
-            <radialGradient id="csc-disc-fill" cx="50%" cy="42%" r="68%">
-              <stop offset="0" stop-color="#062631" />
-              <stop offset=".72" stop-color="#031820" />
-              <stop offset="1" stop-color="#020c14" />
-            </radialGradient>
-            <linearGradient id="csc-s-cyan" x1=".12" y1=".1" x2=".84" y2=".9">
-              <stop stop-color="#04d8f4" />
-              <stop offset="1" stop-color="#00a9d5" />
-            </linearGradient>
-            <linearGradient id="csc-s-blue" x1=".05" y1=".1" x2=".9" y2=".9">
-              <stop stop-color="#158dd0" />
-              <stop offset="1" stop-color="#0661a8" />
-            </linearGradient>
-            <filter id="csc-logo-glow" x="-30%" y="-30%" width="160%" height="160%">
-              <feGaussianBlur stdDeviation="4" result="blur" />
-              <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-            </filter>
-            <clipPath id="csc-disc-clip"><circle cx="320" cy="320" r="304" /></clipPath>
-          </defs>
-          <g class="csc-logo__disc">
-            <circle cx="320" cy="320" r="304" fill="url(#csc-disc-fill)" />
-            <circle cx="320" cy="320" r="300" fill="none" stroke="#1789a8" stroke-opacity=".38" stroke-width="2" />
-            <circle cx="320" cy="320" r="286" fill="none" stroke="#176385" stroke-opacity=".22" stroke-width="1" />
-            <g class="csc-logo__circuits" clip-path="url(#csc-disc-clip)" fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <g stroke="#2d91ad" stroke-opacity=".46" stroke-width="2">
-                <path d="M320 132v48h-28v32h-31v28M320 145v31h40v36h25v24M194 187l48 48v34h28v27M438 180l-48 48v29h-23v31M157 279h79v24h32M483 281h-78v25h-31M176 385h54v-24h37M462 385h-54v-24h-34M210 454l43-43v-25h28M429 449l-42-42v-27h-27M288 483v-50h24v-30M354 481v-47h-23v-31" />
-                <path d="M111 320h91v-17h30M529 320h-91v-17h-30M135 229h62l27 27M506 229h-63l-27 27M134 407h64l28-27M506 407h-64l-28-27M250 112v30h-28v29M390 112v30h28v29M247 528v-31h28v-24M393 528v-31h-28v-24" />
-                <path d="M91 320h20M529 320h20M135 229l-16-16M505 229l16-16M134 407l-16 16M506 407l16 16M250 112V88M390 112V88M247 528v24M393 528v24" />
-              </g>
-              <g fill="#36d7ef" stroke="none" opacity=".8">
-                <circle cx="91" cy="320" r="4"/><circle cx="549" cy="320" r="4"/><circle cx="119" cy="213" r="3.5"/><circle cx="521" cy="213" r="3.5"/><circle cx="118" cy="423" r="3.5"/><circle cx="522" cy="423" r="3.5"/><circle cx="250" cy="88" r="3.5"/><circle cx="390" cy="88" r="3.5"/><circle cx="247" cy="552" r="3.5"/><circle cx="393" cy="552" r="3.5"/>
-              </g>
-              <g stroke="#28739b" stroke-opacity=".3" stroke-width="1.3">
-                <path d="M320 54v54h-45v22M320 54v54h45v22M54 320h50v-42h26M586 320h-50v-42h-26M320 586v-54h-45v-22M320 586v-54h45v-22M83 157l45 45h38M557 157l-45 45h-38M83 483l45-45h38M557 483l-45-45h-38" />
-              </g>
-            </g>
-          </g>
-          <g class="csc-logo__symbol" filter="url(#csc-logo-glow)">
-            <path fill="url(#csc-s-cyan)" d="M245 122h123c46 0 72 26 72 72v74l-65-38v-31c0-17-8-25-25-25h-48c-22 0-34 13-34 36v83l-66-38v-79c0-36 19-54 43-54Z" />
-            <path fill="url(#csc-s-blue)" d="M367 122c46 0 73 26 73 72v74l-65-38v-31c0-17-8-25-25-25h-23l56-52Z" opacity=".94" />
-            <path fill="url(#csc-s-blue)" d="m270 242 170 91v69l-170-91Z" />
-            <path fill="url(#csc-s-cyan)" d="m204 323 66 37v42c0 24 14 38 38 38h49c21 0 33-12 33-34v-51l66 36v35c0 50-30 79-79 79h-78c-58 0-95-35-95-91Z" />
-          </g>
-          <g class="csc-logo__arrows" fill="#64d8e8" opacity=".82">
-            <path d="m303 207 17 18 17-18Z"/><path d="m307 229 13 14 13-14Z"/><path d="m311 249 9 10 9-10Z"/>
-          </g>
-          <g class="csc-logo__fingerprint" fill="none" stroke="#6dd9ee" stroke-linecap="round" stroke-width="4" filter="url(#csc-logo-glow)">
-            <ellipse cx="320" cy="355" rx="42" ry="51" stroke="#06202a" stroke-width="8" />
-            <path d="M320 318c-21 0-33 17-33 39v17M320 326c-16 0-25 13-25 30v27M320 334c-11 0-17 9-17 22v29M320 342c-6 0-9 5-9 14v29M320 318c21 0 33 17 33 39v17M320 326c16 0 25 13 25 30v27M320 334c11 0 17 9 17 22v29M320 342c6 0 9 5 9 14v29M286 348c-1 23 1 38 8 49M354 348c1 23-1 38-8 49M297 389c4 8 12 13 23 15 11-2 19-7 23-15" />
-          </g>
-        </svg>
-        <span class="csc-loader__sweep" aria-hidden="true"></span>
-        <div class="csc-loader__welcome">
-          <span class="csc-loader__welcome-title">CYBER SECURITY CLUB</span>
-          <span class="csc-loader__welcome-tagline">EXPLORE. ANALYZE. SECURE.</span>
-          <span id="csc-loader-status" class="csc-loader__status" aria-live="polite">INITIALIZING CLUB INTERFACE...</span>
-        </div>
-      </div>
-    </div>
-    <script src="/loader.js"></script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
