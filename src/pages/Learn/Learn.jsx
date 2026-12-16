@@ -1,33 +1,20 @@
-import PageScaffold from '../PageScaffold.jsx';
+import { Navigate, Route, Routes } from 'react-router-dom';
+import LearnLayout from './components/LearnLayout.jsx';
+import LearnPage from './components/LearnPage.jsx';
 import './Learn.css';
-const items = [{
-  icon: 'terminal',
-  title: 'Resource title placeholder',
-  text: 'Add resource details here.'
-}, {
-  icon: 'code',
-  title: 'Resource title placeholder',
-  text: 'Add resource details here.'
-}, {
-  icon: 'lock',
-  title: 'Resource title placeholder',
-  text: 'Add resource details here.'
-}, {
-  icon: 'shield',
-  title: 'Resource title placeholder',
-  text: 'Add resource details here.'
-}, {
-  icon: 'fingerprint',
-  title: 'Resource title placeholder',
-  text: 'Add resource details here.'
-}, {
-  icon: 'radio',
-  title: 'Resource title placeholder',
-  text: 'Add resource details here.'
-}];
+
 export default function Learn() {
-  return <PageScaffold className="learn-page" eyebrow="LEARN / HERO" title={<>Page heading<br /><span className="gradient-text">placeholder.</span></>} description="Add a short introduction here." heroAction={{
-    to: '/events',
-    label: 'Action placeholder'
-  }} sectionEyebrow="SECTION LABEL" sectionTitle="Section heading placeholder" sectionDescription="Add a short section introduction here." items={items} />;
+  return (
+    <Routes>
+      <Route element={<LearnLayout />}>
+        <Route index element={<Navigate to="roadmap" replace />} />
+        <Route path="roadmap" element={<LearnPage tab="roadmap" />} />
+        <Route path="paths" element={<LearnPage tab="paths" />} />
+        <Route path="paths/:slug" element={<LearnPage tab="paths" />} />
+        <Route path="modules" element={<LearnPage tab="modules" />} />
+        <Route path="modules/:slug" element={<LearnPage tab="modules" />} />
+        <Route path="*" element={<Navigate to="/learn/roadmap" replace />} />
+      </Route>
+    </Routes>
+  );
 }
