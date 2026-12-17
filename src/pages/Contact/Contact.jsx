@@ -4,7 +4,7 @@ import {
   Mail, MapPin, Users,
   Send, ChevronDown, ArrowRight, Copy, Check, TerminalSquare, X, ChevronLeft, ChevronRight,
 } from 'lucide-react';
-import './ContactPage.css';
+import './Contact.css';
 
 /* Brand icons (newer lucide-react versions removed them) drawn as small inline SVGs */
 const sv = { viewBox: '0 0 24 24', fill: 'currentColor', 'aria-hidden': true };
@@ -544,7 +544,7 @@ function FAQ() {
 
 /* ---------- Page ---------- */
 // Navbar and Footer come from the template teammate; wrap this page with their layout when merging.
-export default function ContactPage() {
+export default function Contact() {
   const page = useRef(null);
   const onMove = (e) => {
     const r = page.current.getBoundingClientRect();
