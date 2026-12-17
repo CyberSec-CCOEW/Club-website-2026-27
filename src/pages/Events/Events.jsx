@@ -19,10 +19,8 @@ import {
 import { Link } from 'react-router-dom';
 import PageWrapper from '../../components/layout/PageWrapper.jsx';
 import Button from '../../components/common/Button.jsx';
-import CustomCursor from '../../components/effects/CustomCursor.jsx';
 import DiagonalImageStack from './components/DiagonalImageStack.jsx';
 import { EVENTS, NEXT_EVENT } from './data/eventData.js';
-import '../../styles/cursor.css';
 import './Events.css';
 
 const statusConfig = {
@@ -96,7 +94,6 @@ export default function Events() {
 
   return (
     <PageWrapper className="events-page">
-      <CustomCursor />
 
       <section className="events-hero container">
         <motion.div
