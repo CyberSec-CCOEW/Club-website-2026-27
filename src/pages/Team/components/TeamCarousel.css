@@ -27,9 +27,13 @@
 }
 
 .team-carousel__title {
-  margin: 0.6rem 0 0;
-  font: 700 clamp(1.5rem, 3vw, 2.35rem) / 1.2 var(--font-heading);
   color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: var(--fs-section);
+  font-weight: var(--heading-weight);
+  line-height: var(--lh-section);
+  letter-spacing: var(--ls-section);
+  margin: var(--space-eyebrow) 0 0;
 }
 
 .team-carousel__stage {

@@ -60,9 +60,13 @@
 }
 
 .team-detail__title {
-  margin: 0.65rem 0 0;
-  font: 700 clamp(1.85rem, 3.8vw, 3rem) / 1.15 var(--font-heading);
   color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: var(--fs-page);
+  font-weight: var(--heading-weight);
+  line-height: var(--lh-page);
+  letter-spacing: var(--ls-page);
+  margin: var(--space-eyebrow-page) 0 0;
 }
 
 .team-detail__lead-grid {
@@ -91,9 +95,13 @@
 }
 
 .team-detail__operatives-title {
-  margin: 0.55rem 0 0;
-  font: 700 clamp(1.45rem, 3vw, 2.2rem) / 1.2 var(--font-heading);
   color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: var(--fs-section);
+  font-weight: var(--heading-weight);
+  line-height: var(--lh-section);
+  letter-spacing: var(--ls-section);
+  margin: var(--space-eyebrow) 0 0;
 }
 
 .team-detail__operatives-grid {

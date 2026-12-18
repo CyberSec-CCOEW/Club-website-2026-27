@@ -151,8 +151,12 @@
 
 .operative-card__name {
   margin: 0;
-  font: 700 0.98rem/1.25 var(--font-heading);
   color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: var(--fs-card);
+  font-weight: var(--heading-weight);
+  line-height: var(--lh-card);
+  letter-spacing: var(--ls-card);
 }
 
 .operative-card__role {

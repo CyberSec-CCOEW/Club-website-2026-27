@@ -399,15 +399,15 @@
 
 .team-portal-svg__line1 {
   font-family: var(--font-heading);
-  font-weight: 700;
   letter-spacing: 0.06em;
   fill: #ffffff;
+  font-weight: var(--heading-weight);
 }
 
 .team-portal-svg__line2 {
   font-family: var(--font-heading);
-  font-weight: 700;
   letter-spacing: 0.08em;
+  font-weight: var(--heading-weight);
 }
 
 .team-portal-svg__sub {

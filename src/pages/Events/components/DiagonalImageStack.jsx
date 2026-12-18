@@ -6,22 +6,25 @@ import './DiagonalImageStack.css';
 
 const IMAGES = [
   {
-    id: 'ops-recon',
+    id: 'sos',
     src: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80',
-    tag: 'OPS / 01',
-    label: 'Recon · Night shift sweep',
+    tag: 'UPCOMING',
+    label: 'SOS',
+    description: 'A murder mystery cybersecurity challenge',
   },
   {
-    id: 'ops-breach',
+    id: 'web-security',
     src: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80',
-    tag: 'OPS / 02',
-    label: 'Breach · Live range lockdown',
+    tag: 'PAST',
+    label: 'Web Security',
+    description: 'Cyber Security Month workshop · 16 October 2026',
   },
   {
-    id: 'ops-defense',
+    id: 'ctf-innovation',
     src: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80',
-    tag: 'OPS / 03',
-    label: 'Defense · Blue team debrief',
+    tag: 'PAST',
+    label: 'CTF Innovation',
+    description: 'College annual technical fest · Superhero theme',
   },
 ];
 
@@ -170,6 +173,8 @@ export default function DiagonalImageStack() {
               <div className="diag-zoom__caption" aria-live="polite">
                 <span className="diag-zoom__tag">{activeImage.tag}</span>
                 <p>{activeImage.label}</p>
+                <span className="diag-zoom__hint">{activeImage.description}</span>
+                <br />
                 <span className="diag-zoom__hint">
                   Use the arrows or ← → keys · Esc to close
                 </span>

@@ -64,7 +64,7 @@
   background: transparent;
   rotate: var(--diag-tilt, 0deg);
   transform-origin: center;
-  cursor: zoom-in;
+  cursor: default;
   -webkit-tap-highlight-color: transparent;
   transition: transform 360ms cubic-bezier(0.22, 0.61, 0.36, 1), opacity 300ms ease,
     filter 300ms ease;
@@ -184,6 +184,7 @@
 .diag-stack__label {
   right: 0.7rem;
   bottom: 0.7rem;
+  text-align: left;
   font: 600 10px var(--font-tech);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -202,7 +203,7 @@
   background: rgba(2, 7, 16, 0.62);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
-  cursor: zoom-out;
+  cursor: default;
 }
 
 .diag-zoom__frame {

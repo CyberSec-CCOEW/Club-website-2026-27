@@ -85,7 +85,7 @@ export default function ModuleDetail({ slug, state, navigate }) {
         </span>
       </div>
 
-      <h2 className="mt-4 font-display text-2xl sm:text-3xl">
+      <h2 className="title-sub mt-4">
         <GlitchTitle reduced={reduced}>{m.title}</GlitchTitle>
       </h2>
       <p className="mt-3 text-sm leading-7 text-[#A9B8D6]">{m.summary}</p>

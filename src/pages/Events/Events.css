@@ -35,11 +35,14 @@
 }
 
 .events-hero__copy h1 {
-  margin: 1.1rem 0 1rem;
-  font: 700 clamp(1.5rem, 3.6vw, 3rem) / 1.16 var(--font-heading);
-  letter-spacing: 0.01em;
   overflow-wrap: normal;
   white-space: nowrap;
+  font-family: var(--font-heading);
+  font-size: var(--fs-page);
+  font-weight: var(--heading-weight);
+  line-height: var(--lh-page);
+  letter-spacing: var(--ls-page);
+  margin: var(--space-eyebrow-page) 0 var(--space-after-page);
 }
 
 .events-hero__copy > p {
@@ -80,8 +83,12 @@
 }
 
 .next-event h2 {
-  margin: 0.55rem 0 0.7rem;
-  font: 700 clamp(1.1rem, 2.3vw, 1.45rem) / 1.35 var(--font-heading);
+  font-family: var(--font-heading);
+  font-size: var(--fs-sub);
+  font-weight: var(--heading-weight);
+  line-height: var(--lh-sub);
+  letter-spacing: var(--ls-sub);
+  margin: var(--space-eyebrow) 0;
 }
 
 .next-event__meta {
@@ -153,8 +160,12 @@
 }
 
 .ops-intro__head h2 {
-  margin: 0.8rem 0 0.75rem;
-  font: 700 clamp(1.55rem, 3.3vw, 2.5rem) / 1.25 var(--font-heading);
+  font-family: var(--font-heading);
+  font-size: var(--fs-section);
+  font-weight: var(--heading-weight);
+  line-height: var(--lh-section);
+  letter-spacing: var(--ls-section);
+  margin: var(--space-eyebrow) 0 var(--space-after-section);
 }
 
 .ops-intro__head p {
@@ -201,8 +212,7 @@
 }
 
 .ops-brief h3 {
-  margin: 0.1rem 0 0;
-  font-size: 0.98rem;
+  margin: 0.1rem 0 var(--space-after-card);
 }
 
 .ops-brief p {
@@ -379,8 +389,12 @@
 }
 
 .event-list__title {
-  margin: 0.5rem 0 0;
-  font: 700 clamp(1.5rem, 3vw, 2.15rem) / 1.2 var(--font-heading);
+  font-family: var(--font-heading);
+  font-size: var(--fs-section);
+  font-weight: var(--heading-weight);
+  line-height: var(--lh-section);
+  letter-spacing: var(--ls-section);
+  margin: var(--space-eyebrow) 0 0;
 }
 
 .event-sample-note {
@@ -440,6 +454,27 @@
   font-size: 9px;
   letter-spacing: 0.08em;
   opacity: 0.85;
+}
+
+.event-group + .event-group {
+  margin-top: 2.2rem;
+}
+
+.event-group__title {
+  font-family: var(--font-heading);
+  font-size: var(--fs-sub);
+  font-weight: var(--heading-weight);
+  line-height: var(--lh-sub);
+  letter-spacing: var(--ls-sub);
+  margin: 0 0 var(--space-after-section);
+}
+
+.event-group__empty {
+  margin: 0;
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.25rem;
+  color: var(--text-muted);
 }
 
 .event-cards {
@@ -581,8 +616,12 @@
 }
 
 .event-card__body h3 {
-  margin: 0.5rem 0 0.5rem;
-  font-size: 1.05rem;
+  font-family: var(--font-heading);
+  font-size: var(--fs-card);
+  font-weight: var(--heading-weight);
+  line-height: var(--lh-card);
+  letter-spacing: var(--ls-card);
+  margin: var(--space-after-card) 0;
 }
 
 .event-card__body p {

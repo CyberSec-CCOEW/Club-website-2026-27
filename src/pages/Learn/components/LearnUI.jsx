@@ -157,7 +157,7 @@ export function ErrorBox({ error, retry }) {
   return (
     <div className="learn-glass-card mx-auto max-w-xl p-8 text-center">
       <ShieldAlert className="mx-auto mb-4 text-[#FFB020]" />
-      <h3 className="font-display text-lg">
+      <h3 className="title-card">
         {error === 'not-found'
           ? 'This item could not be found'
           : 'Unable to load content'}
@@ -197,7 +197,7 @@ export function Intro({ title, children }) {
   return (
     <div className="mb-7">
       <Label>LEARNING HUB</Label>
-      <h2 className="font-display text-2xl font-semibold sm:text-3xl">{title}</h2>
+      <h2 className="title-section">{title}</h2>
       <p className="mt-3 max-w-3xl text-sm leading-7 text-[#A9B8D6]">{children}</p>
     </div>
   );
