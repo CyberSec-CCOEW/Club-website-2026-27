@@ -143,7 +143,7 @@ export default function LearnLayout() {
               <div className="mb-4 font-mono text-xs tracking-[.2em] text-[#00E5FF]">
                 [ LEARN ]
               </div>
-              <h1 className="font-display text-3xl font-bold tracking-wide text-[#00E5FF] drop-shadow-[0_0_15px_rgba(0,229,255,.3)] sm:text-5xl">
+              <h1 className="title-page text-[#00E5FF] drop-shadow-[0_0_15px_rgba(0,229,255,.3)]">
                 <DecryptedText text="LEARN CYBERSECURITY" reduced={Boolean(reduced)} />
               </h1>
               <p className="mt-5 max-w-3xl text-sm leading-7 text-[#A9B8D6] sm:text-base">

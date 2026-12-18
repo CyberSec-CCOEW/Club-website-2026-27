@@ -170,7 +170,7 @@ function RoadmapStage({ stage, index, reduced }) {
             isRight ? '' : 'md:flex-row-reverse'
           )}
         >
-          <h3 className="font-display text-lg font-semibold text-white">
+          <h3 className="title-card text-white">
             <GlitchTitle reduced={reduced}>{stage.title}</GlitchTitle>
           </h3>
           <span className="whitespace-nowrap rounded border border-[#8B5CF6]/30 px-2 py-1 font-mono text-[10px] text-violet-200">
@@ -365,7 +365,7 @@ export default function Roadmap() {
               <div className="mb-2 font-mono text-[10px] text-violet-200">STAGE 04</div>
               <UnlockFlashBadge unlocked={stage4Lit} reduced={reduced} />
             </div>
-            <h3 className="font-display text-lg">
+            <h3 className="title-card">
               <GlitchTitle reduced={reduced}>CHOOSE YOUR SPECIALISATION</GlitchTitle>
             </h3>
             <p className="mt-2 text-sm text-[#A9B8D6]">

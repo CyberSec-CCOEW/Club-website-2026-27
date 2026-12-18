@@ -148,8 +148,12 @@
 
 .ability-card__name {
   margin: 0;
-  font: 700 clamp(1.35rem, 2.5vw, 1.8rem) / 1.2 var(--font-heading);
   color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: var(--fs-sub);
+  font-weight: var(--heading-weight);
+  line-height: var(--lh-sub);
+  letter-spacing: var(--ls-sub);
 }
 
 .ability-card__designation {
@@ -176,8 +180,12 @@
 
 .ability-card__ability-name {
   margin: 0.35rem 0 0.25rem;
-  font: 700 1.05rem/1.25 var(--font-heading);
   color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: var(--fs-card);
+  font-weight: var(--heading-weight);
+  line-height: var(--lh-card);
+  letter-spacing: var(--ls-card);
 }
 
 .ability-card__ability-desc {

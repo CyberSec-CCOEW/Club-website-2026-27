@@ -135,7 +135,7 @@ function PathCard({ path, index, reduced, onSelect }) {
 
       <div className="relative z-10 flex flex-1 flex-col">
         <Icon className="mb-4 text-[#00E5FF] transition group-hover:drop-shadow-[0_0_9px_#00e5ff]" />
-        <h3 className="pr-6 font-display text-base leading-6">
+        <h3 className="title-card pr-6">
           <GlitchTitle reduced={reduced}>{path.title}</GlitchTitle>
         </h3>
         <div className="mt-3">
@@ -269,7 +269,7 @@ export default function Paths({ slug }) {
 
                     <motion.div variants={drawerItem}>
                       <Label>PATH DETAILS</Label>
-                      <h2 className="font-display text-2xl">{detail.data.title}</h2>
+                      <h2 className="title-sub">{detail.data.title}</h2>
                       <div className="mt-3">
                         <Badge level={detail.data.level} />
                       </div>

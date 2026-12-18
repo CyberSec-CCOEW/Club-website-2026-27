@@ -65,10 +65,12 @@
   outline: none;
 }
 .vault-home .vault-identity h1 {
-  font-size: clamp(2.05rem, 5.2vw, 5.65rem);
-  line-height: 1.13;
-  letter-spacing: -.06em;
-  margin: 0 0 18px;
+  font-family: var(--font-heading);
+  font-size: var(--fs-page);
+  font-weight: var(--heading-weight);
+  line-height: var(--lh-page);
+  letter-spacing: var(--ls-page);
+  margin: 0 0 var(--space-after-page);
 }
 .vault-home .vault-identity h1 span { display: block; font-size: .47em; margin-bottom: .1em; }
 .vault-home .vault-identity h1 strong {
@@ -124,9 +126,12 @@ html.csc-intro-active .vault-home .hero-reveal {
 /* ---------- activities ---------- */
 .vault-home .vault-workspace { padding-block: 10px clamp(42px, 6vw, 80px); }
 .vault-home .vault-section h2 {
-  margin-bottom: 18px;
-  font-size: clamp(1.42rem, 3.15vw, 2.75rem);
-  letter-spacing: -.04em;
+  font-family: var(--font-heading);
+  font-size: var(--fs-section);
+  font-weight: var(--heading-weight);
+  line-height: var(--lh-section);
+  letter-spacing: var(--ls-section);
+  margin: 0 0 var(--space-after-section);
 }
 .vault-home .vault-module-grid {
   display: grid;
@@ -189,7 +194,7 @@ html.csc-intro-active .vault-home .hero-reveal {
   color: var(--module-color);
   opacity: .12;
 }
-.vault-home .vault-module h3 { margin: 0 0 6px; font: 700 1.2rem var(--font-body); }
+.vault-home .vault-module h3 { font-family: var(--font-heading); font-size: var(--fs-card); font-weight: var(--heading-weight); line-height: var(--lh-card); letter-spacing: var(--ls-card); margin: 0 0 var(--space-after-card); }
 .vault-home .vault-module-copy p { max-width: 36ch; margin: 0; font-size: .95rem; }
 .vault-home .vault-module a {
   display: inline-flex;
@@ -233,7 +238,6 @@ html.csc-intro-active .vault-home .hero-reveal {
 }
 
 @media (max-width: 460px) {
-  .vault-home .vault-identity h1 { font-size: clamp(1.75rem, 8vw, 2.35rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {

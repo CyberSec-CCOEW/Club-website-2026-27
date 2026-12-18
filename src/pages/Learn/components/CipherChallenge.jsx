@@ -54,7 +54,7 @@ export default function CipherChallenge() {
         </button>
       </div>
 
-      <h3 className="mt-3 font-display text-lg font-semibold text-white">
+      <h3 className="title-card mt-3 text-white">
         <GlitchTitle reduced={reduced}>Decode the Intercepted Word</GlitchTitle>
       </h3>
       <p className="mt-1.5 text-sm leading-6 text-[#A9B8D6]">
