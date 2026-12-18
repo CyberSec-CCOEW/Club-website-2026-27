@@ -141,7 +141,6 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  margin: 0 0 20px;
   color: var(--about-cyan);
   font-family: var(--font-mono);
   font-size: 0.65rem;
@@ -149,6 +148,11 @@
   letter-spacing: 0.1em;
   line-height: 1.4;
   text-transform: uppercase;
+  margin: 0 0 var(--space-eyebrow);
+}
+
+.about-hero .about-kicker {
+  margin-bottom: var(--space-eyebrow-page);
 }
 
 .about-kicker-bracket {
@@ -159,10 +163,10 @@
   max-width: 900px;
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(3rem, 7.2vw, 6.35rem);
-  font-weight: 700;
-  letter-spacing: -0.065em;
-  line-height: 1.06;
+  font-size: var(--fs-page);
+  font-weight: var(--heading-weight);
+  line-height: var(--lh-page);
+  letter-spacing: var(--ls-page);
 }
 
 .about-gradient-text {
@@ -176,10 +180,10 @@
 
 .about-hero-copy {
   max-width: 585px;
-  margin: 27px 0 0;
   color: var(--about-muted);
   font-size: clamp(1rem, 1.6vw, 1.14rem);
   line-height: 1.85;
+  margin: var(--space-after-page) 0 0;
 }
 
 .about-scroll-cue {
@@ -361,18 +365,18 @@
 .about-section-title {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(2.25rem, 4vw, 3.5rem);
-  font-weight: 700;
-  letter-spacing: -0.055em;
-  line-height: 1.14;
+  font-size: var(--fs-section);
+  font-weight: var(--heading-weight);
+  line-height: var(--lh-section);
+  letter-spacing: var(--ls-section);
 }
 
 .about-body-copy {
   max-width: 590px;
-  margin: 20px 0 0;
   color: var(--about-muted);
   font-size: 1rem;
   line-height: 1.85;
+  margin: var(--space-after-section) 0 0;
 }
 
 .about-value-list {
@@ -420,10 +424,6 @@
 .about-section-heading {
   max-width: 700px;
   margin-bottom: 49px;
-}
-
-.about-section-heading .about-body-copy {
-  margin-top: 14px;
 }
 
 .about-feature-grid {
@@ -515,13 +515,13 @@
 }
 
 .about-feature-title {
-  margin: 23px 0 8px;
   color: var(--about-text);
   font-family: var(--font-heading);
-  font-size: 1.08rem;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.35;
+  font-size: var(--fs-card);
+  font-weight: var(--heading-weight);
+  line-height: var(--lh-card);
+  letter-spacing: var(--ls-card);
+  margin: 23px 0 var(--space-after-card);
 }
 
 .about-feature-description {
@@ -672,10 +672,12 @@
 .about-timeline-title {
   margin: 0;
   color: var(--about-text);
-  font-family: var(--font-heading);
-  font-size: 1.18rem;
-  font-weight: 600;
   transition: color 180ms ease;
+  font-family: var(--font-heading);
+  font-size: var(--fs-card);
+  font-weight: var(--heading-weight);
+  line-height: var(--lh-card);
+  letter-spacing: var(--ls-card);
 }
 
 .about-timeline-step:hover .about-timeline-title {
@@ -734,10 +736,10 @@
   max-width: 750px;
   margin: 0 auto;
   font-family: var(--font-heading);
-  font-size: clamp(2rem, 4.2vw, 3.45rem);
-  font-weight: 700;
-  letter-spacing: -0.05em;
-  line-height: 1.16;
+  font-size: var(--fs-section);
+  font-weight: var(--heading-weight);
+  line-height: var(--lh-section);
+  letter-spacing: var(--ls-section);
 }
 
 .about-closing-copy {
@@ -1007,14 +1009,8 @@
     padding-block: 95px 115px;
   }
 
-  .about-hero-title {
-    font-size: clamp(2.75rem, 12vw, 4.3rem);
-    letter-spacing: -0.06em;
-  }
-
   .about-hero-copy {
     max-width: 450px;
-    margin-top: 22px;
     font-size: 0.96rem;
   }
 
@@ -1042,10 +1038,6 @@
 
   .about-shield-art {
     width: min(78%, 320px);
-  }
-
-  .about-section-title {
-    font-size: clamp(2.15rem, 9vw, 3rem);
   }
 
   .about-section-heading {
@@ -1126,9 +1118,6 @@
     padding-inline: 21px;
   }
 
-  .about-closing-title {
-    font-size: clamp(1.9rem, 8.5vw, 2.65rem);
-  }
 }
 
 @media (max-width: 380px) {
@@ -1138,10 +1127,6 @@
 
   .about-kicker {
     font-size: 0.68rem;
-  }
-
-  .about-hero-title {
-    font-size: 2.55rem;
   }
 
   .about-hero-index {

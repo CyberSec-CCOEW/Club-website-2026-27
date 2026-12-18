@@ -268,8 +268,12 @@
 
 .holo-card__name {
   margin: 0 0 0.25rem;
-  font: 700 1.05rem/1.25 var(--font-heading);
   color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: var(--fs-card);
+  font-weight: var(--heading-weight);
+  line-height: var(--lh-card);
+  letter-spacing: var(--ls-card);
 }
 
 .holo-card__role {

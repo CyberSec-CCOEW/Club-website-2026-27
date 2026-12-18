@@ -46,7 +46,7 @@ function ModuleCard({ module: m, index, reduced, onOpen }) {
           </span>
           <Badge level={m.level} />
         </div>
-        <h3 className="font-display text-base">
+        <h3 className="title-card">
           <GlitchTitle reduced={reduced}>{m.title}</GlitchTitle>
         </h3>
         <p className="mt-2 line-clamp-2 text-sm leading-6 text-[#A9B8D6]">

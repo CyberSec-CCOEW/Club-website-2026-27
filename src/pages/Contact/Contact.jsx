@@ -111,7 +111,7 @@ function Hero() {
       <div className="grid items-center gap-12 lg:grid-cols-2">
         <div>
           <p className="ct-mono mb-5 text-sm tracking-[0.3em] text-[#22d3ee]">[ GET IN TOUCH ]</p>
-          <h1 className="ct-display text-4xl leading-[1.15] sm:text-5xl lg:text-6xl">
+          <h1 className="ct-display title-page">
             <Scramble text="Contact" /><br /><Scramble text="Us." className="ct-gradient" />
           </h1>
           <p className="mt-6 max-w-lg text-lg text-[#8aa4c2]">
@@ -190,7 +190,7 @@ function Form() {
           <path className="ct-check" d="M19 33l9 9 17-19" stroke="#34f5b0" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
         <p className="ct-mono text-xs tracking-[0.3em] text-[#34f5b0]">TRANSMISSION COMPLETE</p>
-        <h2 className="ct-display text-2xl">Message sent</h2>
+        <h2 className="ct-display title-sub">Message sent</h2>
         <p className="max-w-sm text-[#8aa4c2]">Thanks for reaching out. A club member will reply to your email as soon as possible.</p>
         <p className="ct-mono text-xs text-[#8aa4c2]">REF // {ref}</p>
         <button type="button" onClick={() => setStatus('idle')} className="ct-btn mt-2">Send another message</button>
@@ -200,7 +200,7 @@ function Form() {
 
   return (
     <Card as="form" tilt={false} id="ct-form" onSubmit={onSubmit} noValidate className="flex-1 p-6 sm:p-8">
-      <h2 className="ct-display mb-1 text-2xl">Send a message</h2>
+      <h2 className="ct-display title-sub mb-1">Send a message</h2>
       <p className="mb-6 text-sm text-[#8aa4c2]">All fields are required.</p>
 
       <div className="grid gap-5 sm:grid-cols-2">
@@ -281,7 +281,7 @@ function Info() {
       ))}
       <Reveal delay={CONTACT_INFO.length * 90} className="flex flex-1 flex-col">
         <Card tilt={false} className="flex flex-1 flex-col justify-center p-5">
-          <h3 className="ct-display mb-4 text-sm">Follow the club</h3>
+          <h3 className="ct-display title-card mb-4">Follow the club</h3>
           <div className="flex gap-4">
             {SOCIAL_LINKS.map(({ id, label, href, Icon }) => (
               <a key={id} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="ct-social !h-14 !w-14"><Icon className="h-6 w-6" /></a>
@@ -385,7 +385,7 @@ function CyberTerminal() {
   return (
     <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       <Reveal>
-        <div className="mb-4 flex items-center gap-3"><TerminalSquare className="h-6 w-6 text-[#22d3ee]" /><h2 className="ct-display text-2xl">Cyber terminal</h2></div>
+        <div className="mb-4 flex items-center gap-3"><TerminalSquare className="h-6 w-6 text-[#22d3ee]" /><h2 className="ct-display title-section">Cyber terminal</h2></div>
         <Card tilt={false} className="p-0" onClick={() => field.current?.focus()}>
           <div ref={box} className="ct-mono h-[26rem] overflow-y-auto p-6 text-base leading-relaxed text-[#8aa4c2] sm:h-[32rem]" role="log" aria-live="polite">
             {lines.map((l, i) => <p key={i} className={`whitespace-pre-wrap break-all ${l.startsWith('visitor@') ? 'text-[#22d3ee]' : ''}`}>{l}</p>)}
@@ -425,7 +425,7 @@ function JoinModal({ item, onClose }) {
         <button type="button" onClick={onClose} aria-label="Close" className="ct-copy absolute right-4 top-4 !p-2"><X className="h-4 w-4" /></button>
         <span className="ct-icon mx-auto h-16 w-16"><Icon className="h-8 w-8" /></span>
         <p className="ct-mono mt-5 text-center text-xs tracking-[0.3em] text-[#22d3ee]">[ JOIN THE COMMUNITY ]</p>
-        <h3 id="ct-modal-title" className="ct-display mt-2 text-center text-2xl">{item.title}</h3>
+        <h3 id="ct-modal-title" className="ct-display title-sub mt-2 text-center">{item.title}</h3>
         <p className="mt-3 text-center text-[#8aa4c2]">{item.text}</p>
         <ul className="mt-5 space-y-2">
           {item.perks.map((p, i) => <li key={p} className="ct-rise flex items-center gap-3 text-sm" style={{ animationDelay: `${150 + i * 120}ms` }}><Check className="h-4 w-4 shrink-0 text-[#34f5b0]" />{p}</li>)}
@@ -479,7 +479,7 @@ function Community() {
     <section className="mx-auto max-w-6xl overflow-x-clip px-4 py-12 sm:px-6">
       <Reveal className="mb-2 flex items-center justify-center gap-3">
         <Users className="h-6 w-6 text-[#22d3ee]" />
-        <h2 className="ct-display text-2xl">Join the community</h2>
+        <h2 className="ct-display title-section">Join the community</h2>
       </Reveal>
       <p className="mb-2 text-center text-[#8aa4c2]">The ring keeps spinning. Click any card to stop it and join, or drag to spin it yourself.</p>
 
@@ -521,7 +521,7 @@ function FAQ() {
   const [open, setOpen] = useState(0);
   return (
     <section className="mx-auto max-w-3xl px-4 pb-24 sm:px-6">
-      <Reveal><h2 className="ct-display mb-6 text-center text-2xl">Common questions</h2></Reveal>
+      <Reveal><h2 className="ct-display title-section mb-6 text-center">Common questions</h2></Reveal>
       <div className="flex flex-col gap-3">
         {FAQS.map(({ q, a }, i) => {
           const isOpen = open === i;

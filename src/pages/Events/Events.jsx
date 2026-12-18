@@ -25,15 +25,21 @@ import './Events.css';
 
 const statusConfig = {
   upcoming: { label: 'Upcoming', Icon: Clock, className: 'event-status--upcoming' },
-  'in-progress': { label: 'In Progress', Icon: Activity, className: 'event-status--in-progress' },
-  done: { label: 'Done', Icon: CheckCircle2, className: 'event-status--done' },
+  'in-progress': { label: 'Ongoing', Icon: Activity, className: 'event-status--in-progress' },
+  done: { label: 'Past', Icon: CheckCircle2, className: 'event-status--done' },
 };
 
 const eventFilters = [
   { id: 'all', label: 'All ops' },
+  { id: 'in-progress', label: 'Ongoing' },
   { id: 'upcoming', label: 'Upcoming' },
-  { id: 'in-progress', label: 'In progress' },
-  { id: 'done', label: 'Done' },
+  { id: 'done', label: 'Past' },
+];
+
+const eventGroups = [
+  { id: 'in-progress', title: 'Ongoing Events', empty: 'No ongoing events right now.' },
+  { id: 'upcoming', title: 'Upcoming Events', empty: 'No upcoming events right now.' },
+  { id: 'done', title: 'Past Events', empty: 'No past events yet.' },
 ];
 
 const briefItems = [
@@ -71,10 +77,10 @@ const ticker = [
 ];
 
 const terminalLines = [
-  { tone: 'cmd', prompt: '$', text: 'ops --list --upcoming --clearance=lvl2' },
+  { tone: 'cmd', prompt: '$', text: 'ops --list --all --clearance=lvl2' },
   { tone: 'ok', prompt: '>', text: 'tunnel established · range 10.13.37.0/24 online' },
-  { tone: 'info', prompt: '>', text: '3 operations indexed · 1 flagship CTF · 2 training vaults' },
-  { tone: 'warn', prompt: '>', text: 'next briefing drops 10 February 2027 — 120 seats only' },
+  { tone: 'info', prompt: '>', text: '3 operations indexed · 1 upcoming · 2 completed' },
+  { tone: 'warn', prompt: '>', text: 'next up: SOS — a murder mystery challenge' },
 ];
 
 const stagger = {
@@ -89,12 +95,11 @@ const fadeUp = {
 
 export default function Events() {
   const [filter, setFilter] = useState('all');
-  const visibleEvents =
-    filter === 'all' ? EVENTS : EVENTS.filter((event) => event.status === filter);
+  const visibleGroups =
+    filter === 'all' ? eventGroups : eventGroups.filter((group) => group.id === filter);
 
   return (
-    <PageWrapper className="events-page">
-
+       <PageWrapper className="events-page">
       <section className="events-hero container">
         <motion.div
           className="events-hero__copy"
@@ -132,12 +137,14 @@ export default function Events() {
             <div className="next-event__meta">
               <span>
                 <CalendarDays size={14} />
-                {NEXT_EVENT.date}
+                {NEXT_EVENT.date || 'Date to be announced'}
               </span>
-              <span>
-                <MapPin size={14} />
-                {NEXT_EVENT.location}
-              </span>
+              {NEXT_EVENT.location && (
+                <span>
+                  <MapPin size={14} />
+                  {NEXT_EVENT.location}
+                </span>
+              )}
             </div>
             <Link className="next-event__cta" to="/contact">
               Lock in your slot <ArrowUpRight size={15} />
@@ -188,7 +195,7 @@ export default function Events() {
             </h2>
           </div>
           <span className="event-sample-note">
-            <Target size={13} /> {EVENTS.length} entries archived
+            <Target size={13} /> {EVENTS.length} events listed
           </span>
         </div>
 
@@ -213,72 +220,89 @@ export default function Events() {
           })}
         </div>
 
-        <div className="event-cards">
-          {visibleEvents.map((event, index) => {
-            const status = statusConfig[event.status] || statusConfig.upcoming;
-            const StatusIcon = status.Icon;
-            return (
-              <motion.article
-                className={`glass-card event-card event-card--${event.status}`}
-                key={event.id}
-                initial={{ opacity: 0, y: 34 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.55, delay: index * 0.09, ease: 'easeOut' }}
-                whileHover={{ y: -8 }}
-              >
-                <div className="event-card__media">
-                  <img src={event.image} alt={event.title} loading="lazy" />
-                  <span className={`event-status ${status.className}`}>
-                    <StatusIcon size={13} />
-                    {status.label}
-                  </span>
-                  <span className="event-card__scan" aria-hidden="true" />
-                </div>
-                <div className="event-card__body">
-                  <span className="event-card__type">{event.type}</span>
-                  {event.date && (
-                    <div className="event-date">
-                      <CalendarDays size={16} />
-                      <span>{event.date}</span>
-                    </div>
-                  )}
-                  <h3>{event.title}</h3>
-                  <p>{event.details}</p>
-                  <div className="event-card__bottom">
-                    <span>
-                      <MapPin size={14} />
-                      {event.location}
-                    </span>
-                    <Link to="/contact" aria-label={`More about ${event.title}`}>
-                      <ArrowUpRight size={17} />
-                    </Link>
-                  </div>
+        {visibleGroups.map((group) => {
+          const groupEvents = EVENTS.filter((event) => event.status === group.id);
+          return (
+            <div className="event-group" key={group.id}>
+              <h3 className="event-group__title">{group.title}</h3>
+              {groupEvents.length === 0 ? (
+                <p className="event-group__empty">{group.empty}</p>
+              ) : (
+                <div className="event-cards">
+                  {groupEvents.map((event, index) => {
+                    const status = statusConfig[event.status] || statusConfig.upcoming;
+                    const StatusIcon = status.Icon;
+                    return (
+                      <motion.article
+                        className={`glass-card event-card event-card--${event.status}`}
+                        key={event.id}
+                        initial={{ opacity: 0, y: 34 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.25 }}
+                        transition={{ duration: 0.55, delay: index * 0.09, ease: 'easeOut' }}
+                        whileHover={{ y: -8 }}
+                      >
+                        <div className="event-card__media">
+                          <img src={event.image} alt={event.title} loading="lazy" />
+                          <span className={`event-status ${status.className}`}>
+                            <StatusIcon size={13} />
+                            {status.label}
+                          </span>
+                          <span className="event-card__scan" aria-hidden="true" />
+                        </div>
+                        <div className="event-card__body">
+                          <span className="event-card__type">{event.type}</span>
+                          {event.date && (
+                            <div className="event-date">
+                              <CalendarDays size={16} />
+                              <span>{event.date}</span>
+                            </div>
+                          )}
+                          <h3>{event.title}</h3>
+                          <p>{event.details}</p>
+                          <div className="event-card__bottom">
+                            <span>
+                              {event.location && (
+                                <>
+                                  <MapPin size={14} />
+                                  {event.location}
+                                </>
+                              )}
+                            </span>
+                            <Link to="/contact" aria-label={`More about ${event.title}`}>
+                              <ArrowUpRight size={17} />
+                            </Link>
+                          </div>
 
-                  {event.registerUrl ? (
-                    <a
-                      className="event-card__register"
-                      href={event.registerUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Register <ArrowUpRight size={15} />
-                    </a>
-                  ) : (
-                    <button
-                      type="button"
-                      className="event-card__register"
-                      disabled
-                      title="Registration link coming soon"
-                    >
-                      Register <ArrowUpRight size={15} />
-                    </button>
-                  )}
+                          {event.status !== 'done' &&
+                            (event.registerUrl ? (
+                            <a
+                              className="event-card__register"
+                              href={event.registerUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              Register <ArrowUpRight size={15} />
+                            </a>
+                          ) : (
+                            <button
+                              type="button"
+                              className="event-card__register"
+                              disabled
+                              title="Registration link coming soon"
+                            >
+                              Register <ArrowUpRight size={15} />
+                            </button>
+                            ))}
+                        </div>
+                      </motion.article>
+                    );
+                  })}
                 </div>
-              </motion.article>
-            );
-          })}
-        </div>
+              )}
+            </div>
+          );
+        })}
       </section>
 
       <section className="section container ops-intro">

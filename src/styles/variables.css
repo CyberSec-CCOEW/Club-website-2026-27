@@ -30,6 +30,25 @@
   --font-display: var(--font-heading);
   --font-tech: var(--font-mono);
   --font-sans: var(--font-body);
+  /*Heading scale: page title > section title > subheading > card title*/
+  --heading-weight: 400; /* Michroma ships in Regular only */
+  --fs-page: clamp(1.4rem, 0.5rem + 4.4vw, 3.75rem);
+  --fs-section: clamp(1.25rem, 0.9rem + 1.6vw, 2.25rem);
+  --fs-sub: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --fs-card: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --lh-page: 1.18;
+  --lh-section: 1.25;
+  --lh-sub: 1.35;
+  --lh-card: 1.4;
+  --ls-page: -0.02em;
+  --ls-section: -0.01em;
+  --ls-sub: 0em;
+  --ls-card: 0em;
+  --space-eyebrow-page: 1rem;
+  --space-eyebrow: 0.75rem;
+  --space-after-page: 1.25rem;
+  --space-after-section: 1rem;
+  --space-after-card: 0.5rem;
   /*Shared layout tokens*/
   --space-section: clamp(3.5rem, 8vw, 5.5rem);
   --radius-sm: 8px;
