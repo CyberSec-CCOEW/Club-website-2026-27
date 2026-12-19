@@ -108,7 +108,7 @@ function Hero() {
         <span className="flex items-center gap-2"><i className="ct-dot" /> SYSTEM ONLINE</span>
         <span>CONTACT CHANNEL // OPEN</span>
       </div>
-      <div className="grid items-center gap-12 lg:grid-cols-2">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-2">
         <div>
           <p className="ct-mono mb-5 text-sm tracking-[0.3em] text-[#22d3ee]">[ GET IN TOUCH ]</p>
           <h1 className="ct-display text-4xl leading-[1.15] sm:text-5xl lg:text-6xl">
@@ -120,7 +120,7 @@ function Hero() {
           <a href="#ct-form" className="ct-btn mt-8">Send a message <ArrowRight className="ct-arrow h-4 w-4" /></a>
         </div>
 
-        <div className="relative mx-auto grid h-[320px] w-full max-w-md place-items-center">
+        <div className="relative mx-auto grid h-[320px] w-full max-w-md place-items-center overflow-hidden sm:overflow-visible">
           <span className="ct-ring r3 h-[300px] w-[300px]" /><span className="ct-ring h-[240px] w-[240px]" /><span className="ct-ring r2 h-[190px] w-[190px]" />
           <Card tilt className="relative z-10 w-[88%] p-5">
             <div className="mb-4 flex items-center gap-2">
@@ -199,11 +199,15 @@ function Form() {
   }
 
   return (
+<<<<<<< Updated upstream:src/pages/Contact/ContactPage.jsx
     <Card as="form" tilt={false} id="ct-form" onSubmit={onSubmit} noValidate className="flex-1 p-6 sm:p-8">
+=======
+    <Card as="form" tilt={false} id="ct-form" onSubmit={onSubmit} noValidate className="min-w-0 flex-1 p-4 sm:p-8">
+>>>>>>> Stashed changes:src/pages/Contact/Contact.jsx
       <h2 className="ct-display mb-1 text-2xl">Send a message</h2>
       <p className="mb-6 text-sm text-[#8aa4c2]">All fields are required.</p>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="ct-name" className="mb-1.5 block text-sm text-[#8aa4c2]">Full name</label>
           <input type="text" autoComplete="name" placeholder="Your name" {...field('name')} />{err('name')}
@@ -242,7 +246,7 @@ function Form() {
 
       {status === 'sending' && (
         <div className="mt-5" role="status" aria-live="polite">
-          <div className="grid grid-cols-5 gap-2">{SEND_STEPS.map((s, i) => <div key={s}><div className="ct-step" data-done={step > i}><i /></div><p className={`ct-mono mt-1 text-[10px] ${step > i ? 'text-[#22d3ee]' : 'text-[#5b7596]'}`}>{s}</p></div>)}</div>
+          <div className="grid grid-cols-5 gap-1.5 sm:gap-2">{SEND_STEPS.map((s, i) => <div key={s} className="min-w-0"><div className="ct-step" data-done={step > i}><i /></div><p className={`ct-mono mt-1 truncate text-[9px] sm:text-[10px] ${step > i ? 'text-[#22d3ee]' : 'text-[#5b7596]'}`}>{s}</p></div>)}</div>
         </div>
       )}
 
@@ -259,7 +263,7 @@ function Info() {
     try { await navigator.clipboard.writeText(EMAIL); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { /* clipboard blocked */ }
   };
   return (
-    <aside className="flex flex-col gap-4">
+    <aside className="flex min-w-0 flex-col gap-4">
       {CONTACT_INFO.map(({ id, label, value, href, hint, Icon, copy }, i) => (
         <Reveal key={id} delay={i * 90} className="flex flex-1 flex-col">
           <Card className="flex flex-1 items-center gap-4 p-5">
@@ -387,10 +391,10 @@ function CyberTerminal() {
       <Reveal>
         <div className="mb-4 flex items-center gap-3"><TerminalSquare className="h-6 w-6 text-[#22d3ee]" /><h2 className="ct-display text-2xl">Cyber terminal</h2></div>
         <Card tilt={false} className="p-0" onClick={() => field.current?.focus()}>
-          <div ref={box} className="ct-mono h-[26rem] overflow-y-auto p-6 text-base leading-relaxed text-[#8aa4c2] sm:h-[32rem]" role="log" aria-live="polite">
+          <div ref={box} className="ct-mono h-[22rem] overflow-y-auto p-4 text-sm sm:p-6 sm:text-base leading-relaxed text-[#8aa4c2] sm:h-[32rem]" role="log" aria-live="polite">
             {lines.map((l, i) => <p key={i} className={`whitespace-pre-wrap break-all ${l.startsWith('visitor@') ? 'text-[#22d3ee]' : ''}`}>{l}</p>)}
           </div>
-          <form onSubmit={run} className="ct-mono flex items-center gap-2 border-t border-[#22d3ee]/20 px-6 py-4 text-base">
+          <form onSubmit={run} className="ct-mono flex items-center gap-2 border-t border-[#22d3ee]/20 px-4 py-3 text-sm sm:px-6 sm:py-4 sm:text-base">
             <label htmlFor="ct-cmd" className="text-[#22d3ee]">visitor@ccoew:~$</label>
             <input id="ct-cmd" ref={field} value={input} onChange={(e) => setInput(e.target.value)} autoComplete="off" spellCheck="false" placeholder="type a command" className="min-w-0 flex-1 bg-transparent text-[#e6f6ff] placeholder-[#5b7596] outline-none" />
           </form>
@@ -561,8 +565,8 @@ export default function ContactPage() {
       <ParticleField />
       <Hero />
       <Marquee />
-      <section className="mx-auto grid max-w-6xl gap-8 px-4 pt-8 pb-6 sm:px-6 lg:grid-cols-[1.4fr_1fr]">
-        <Reveal className="flex flex-col"><Form /></Reveal>
+      <section className="mx-auto grid max-w-6xl gap-8 px-4 pt-8 pb-6 sm:px-6 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+        <Reveal className="flex min-w-0 flex-col"><Form /></Reveal>
         <Info />
       </section>
       <Community />
